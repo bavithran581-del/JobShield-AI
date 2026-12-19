@@ -18,8 +18,8 @@ app = Flask(__name__)
 app.secret_key = "jobshield_ai_secret_key"
 app.permanent_session_lifetime = timedelta(days=7)
 
-ADMIN_EMAIL = "admin@jobshield.local"
-ADMIN_PASSWORD = "Admin@12345"
+ADMIN_EMAIL = "bavithran8122@gmail.com"
+ADMIN_PASSWORD = "bavi1234"
 
 
 # ---------------- DATABASE ----------------
