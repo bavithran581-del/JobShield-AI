@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobShield AI - Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:30px;font-family:Arial;background:#081225;color:white}
+.container{max-width:1000px;margin:auto}
+h1{color:#38d9ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{background:#14233d;padding:25px;border-radius:15px}
+.card h2{color:#38d9ff;font-size:32px}
+a{color:#38d9ff;text-decoration:none;margin-right:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🛡️ JobShield AI Dashboard</h1>
+<p>Your Job Detection Overview</p>
+<div class="cards">
+<div class="card"><h3>Total Jobs</h3><h2>{{ total }}</h2></div>
+<div class="card"><h3>Fake Jobs</h3><h2>{{ fake }}</h2></div>
+<div class="card"><h3>Genuine Jobs</h3><h2>{{ genuine }}</h2></div>
+<div class="card"><h3>Average Risk</h3><h2>{{ average }}%</h2></div>
+</div>
+<br><br>
+<a href="/">Home</a>
+<a href="/detect">Detect Job</a>
+<a href="/history">History</a>
+<a href="/chatbot">AI Chatbot</a>
+<a href="/logout">Logout</a>
+</div>
+</body>
+</html>
