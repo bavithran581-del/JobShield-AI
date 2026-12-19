@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobShield AI Chatbot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081225;color:white;font-family:Arial;padding:25px}
+.container{max-width:750px;margin:30px auto;background:#14233d;padding:25px;border-radius:15px}
+h1{color:#38d9ff}
+#chat{height:350px;overflow-y:auto;background:#081225;padding:15px;border-radius:10px;margin:20px 0}
+.message{padding:12px;margin:10px 0;border-radius:10px;background:#203653}
+.user{color:#38d9ff}
+input{width:75%;padding:13px;border:0;border-radius:8px}
+button{padding:13px;background:#38d9ff;border:0;border-radius:8px;cursor:pointer}
+a{color:#38d9ff}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤖 JobShield AI Assistant</h1>
+<p>Ask questions about fake job detection and job safety.</p>
+<div id="chat">
+<div class="message">Hello! I am JobShield AI Assistant. Ask me about fake jobs, suspicious fees or job safety.</div>
+</div>
+<input id="question" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Send</button>
+<br><br><a href="/">Home</a> | <a href="/dashboard">Dashboard</a>
+</div>
+<script>
+function sendMessage(){
+ const input=document.getElementById("question");
+ const question=input.value.trim();
+ if(!question)return;
+ const chat=document.getElementById("chat");
+ chat.innerHTML+='<div class="message user">You: '+escapeHTML(question)+'</div>';
+ let q=question.toLowerCase();
+ let answer="Always verify the company website, official email and job details before applying.";
+ if(q.includes("fee")||q.includes("money")||q.includes("payment"))
+ answer="Warning! Genuine employers generally do not ask candidates to pay registration fees or security deposits. Verify independently.";
+ else if(q.includes("fake")||q.includes("scam"))
+ answer="Check for advance payment requests, unrealistic salary promises, unofficial email addresses and missing company details.";
+ else if(q.includes("genuine")||q.includes("real"))
+ answer="Check the official company careers page, recruiter details and interview process before trusting a job.";
+ else if(q.includes("otp")||q.includes("bank"))
+ answer="Never share your OTP, passwords or bank account credentials with recruiters.";
+ chat.innerHTML+='<div class="message">🤖 Assistant: '+answer+'</div>';
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+</script>
+</body>
+</html>
