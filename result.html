@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobShield AI - Detection Result</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: white;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #12233d;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #35d6e8;
+        }
+
+        .result {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 25px 0 10px;
+        }
+
+        .risk {
+            font-size: 55px;
+            font-weight: bold;
+            color: #ff6868;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background: #1b304d;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .details p {
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #22c8dc;
+            color: #081426;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 9px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JobShield AI</h1>
+        <p>AI Job Detection Report</p>
+
+        <div class="result">{{ result }}</div>
+
+        <p>Estimated Risk Score</p>
+        <div class="risk">{{ risk_score }}%</div>
+
+        <div class="details">
+            <div class="details">
+    <h3>⚠️ Suspicious Reasons</h3>
+
+    <ul>
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+</div>
+            <h3>Submitted Job Details</h3>
+            <p><b>Job Title:</b> {{ title }}</p>
+            <p><b>Company:</b> {{ company }}</p>
+            <p><b>Location:</b> {{ location }}</p>
+            <p><b>Salary:</b> {{ salary }}</p>
+            <p><b>Website:</b> {{ website }}</p>
+        </div>
+
+        <a href="/detect">Analyze Another Job</a>
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>

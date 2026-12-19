@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobShield AI - Detection History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #12233d;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #35d6e8;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #b8c7d9;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #344963;
+        }
+
+        th {
+            color: #35d6e8;
+        }
+
+        .fake {
+            color: #ff7777;
+            font-weight: bold;
+        }
+
+        .genuine {
+            color: #5ee6a8;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #22c8dc;
+            color: #081426;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #b8c7d9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>JobShield AI</h1>
+        <p>Previous Job Detection Records</p>
+
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Prediction</th>
+                        <th>Risk Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in history %}
+                    <tr>
+                        <td>{{ job[1] }}</td>
+                        <td>{{ job[2] }}</td>
+                        <td class="{{ 'fake' if job[3] == 'Fake Job' else 'genuine' }}">
+                            {{ job[3] }}
+                        </td>
+                        <td>{{ job[4] }}%</td>
+                        <td>{{ job[5] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No detection history available yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <center>
+            <a href="/">Back to Home</a>
+            <a href="/detect">Analyze New Job</a>
+        </center>
+
+    </div>
+
+</body>
+</html>
