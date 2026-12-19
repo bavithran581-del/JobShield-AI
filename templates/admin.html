@@ -5,54 +5,192 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JobShield AI - Admin Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px;background:#081225;color:white;font-family:Arial}
+
+body{
+    margin:0;
+    padding:25px;
+    background:#081225;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
 .container{max-width:1150px;margin:auto}
+
 h1{color:#38d9ff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.card{background:#14233d;padding:22px;border-radius:12px}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:#14233d;
+    padding:22px;
+    border-radius:12px;
+}
+
 .card h2{font-size:30px;color:#38d9ff}
-nav{margin:25px 0;display:flex;gap:20px;flex-wrap:wrap}
-a{color:#38d9ff;text-decoration:none}
-.tablebox{overflow-x:auto;background:#14233d;padding:15px;border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:700px}
-th,td{padding:13px;border-bottom:1px solid #334b69;text-align:left}
+
+nav{
+    margin:25px 0;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+a{
+    color:#38d9ff;
+    text-decoration:none;
+}
+
+nav a:hover{color:white}
+
+.export-section{
+    background:#14233d;
+    padding:22px;
+    border-radius:12px;
+    margin:25px 0;
+}
+
+.export-section h2{color:#38d9ff}
+
+.export-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.export-btn{
+    display:inline-block;
+    padding:13px 22px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.csv-btn{background:#16834a}
+.pdf-btn{background:#c0392b}
+
+.export-btn:hover{
+    transform:translateY(-3px);
+    opacity:0.85;
+}
+
+.tablebox{
+    overflow-x:auto;
+    background:#14233d;
+    padding:15px;
+    border-radius:12px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,td{
+    padding:13px;
+    border-bottom:1px solid #334b69;
+    text-align:left;
+}
+
 th{color:#38d9ff}
+
+@media(max-width:600px){
+    body{padding:12px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h1>🛡️ JobShield AI – Admin Panel</h1>
 <p>Welcome, Administrator!</p>
 
 <div class="cards">
-<div class="card"><h3>Total Users</h3><h2>{{ total_users }}</h2></div>
-<div class="card"><h3>Total Jobs</h3><h2>{{ total_jobs }}</h2></div>
-<div class="card"><h3>Fake Jobs</h3><h2>{{ fake_jobs }}</h2></div>
-<div class="card"><h3>Genuine Jobs</h3><h2>{{ genuine_jobs }}</h2></div>
+
+<div class="card">
+<h3>Total Users</h3>
+<h2>{{ total_users }}</h2>
+</div>
+
+<div class="card">
+<h3>Total Jobs</h3>
+<h2>{{ total_jobs }}</h2>
+</div>
+
+<div class="card">
+<h3>Fake Jobs</h3>
+<h2>{{ fake_jobs }}</h2>
+</div>
+
+<div class="card">
+<h3>Genuine Jobs</h3>
+<h2>{{ genuine_jobs }}</h2>
+</div>
+
 </div>
 
 <nav>
 <a href="/admin">Dashboard</a>
 <a href="/admin/users">Manage Users</a>
 <a href="/admin/records">Detection Records</a>
-<a href="/admin/export-csv">Export CSV</a>
-<a href="/admin/export-pdf">Export PDF</a>
 <a href="/admin/logout">Logout</a>
 </nav>
 
+<!-- EXPORT REPORT SECTION -->
+
+<div class="export-section">
+
+<h2>📊 Download Detection Reports</h2>
+
+<p>Download all job detection records as CSV or PDF reports.</p>
+
+<div class="export-buttons">
+
+<a href="{{ url_for('export_csv') }}" class="export-btn csv-btn">
+📥 Download CSV Report
+</a>
+
+<a href="{{ url_for('export_pdf') }}" class="export-btn pdf-btn">
+📄 Download PDF Report
+</a>
+
+</div>
+</div>
+
 <h2>Recent Detection Records</h2>
+
 <div class="tablebox">
+
 <table>
+
 <thead>
 <tr>
-<th>ID</th><th>Username</th><th>Job Title</th>
-<th>Company</th><th>Result</th><th>Risk</th><th>Date</th>
+<th>ID</th>
+<th>Username</th>
+<th>Job Title</th>
+<th>Company</th>
+<th>Result</th>
+<th>Risk</th>
+<th>Date</th>
 </tr>
 </thead>
+
 <tbody>
+
 {% for record in records %}
+
 <tr>
 <td>{{ record[0] }}</td>
 <td>{{ record[1] or 'Unknown' }}</td>
@@ -62,12 +200,21 @@ th{color:#38d9ff}
 <td>{{ record[5] }}%</td>
 <td>{{ record[6] }}</td>
 </tr>
+
 {% else %}
-<tr><td colspan="7">No detection records found.</td></tr>
+
+<tr>
+<td colspan="7">No detection records found.</td>
+</tr>
+
 {% endfor %}
+
 </tbody>
 </table>
+
 </div>
+
 </div>
+
 </body>
 </html>
