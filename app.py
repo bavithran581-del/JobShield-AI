@@ -11,11 +11,12 @@ from reportlab.lib.units import mm
 from werkzeug.security import generate_password_hash, check_password_hash
 from model import JobClassifier
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import wraps
 
 app = Flask(__name__)
 app.secret_key = "jobshield_ai_secret_key"
+app.permanent_session_lifetime = timedelta(days=7)
 
 ADMIN_EMAIL = "admin@jobshield.local"
 ADMIN_PASSWORD = "Admin@12345"
@@ -292,6 +293,12 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
+    if "user_id" in session:
+        return redirect(url_for("home"))
+
+    if session.get("is_admin"):
+        return redirect(url_for("admin_dashboard"))
+
     if request.method == "POST":
 
         email = request.form.get("email", "").strip()
@@ -308,6 +315,7 @@ def login():
         if user and check_password_hash(user[3], password):
 
             session.clear()
+            session.permanent = True
 
             if user[4] == "admin":
                 session["is_admin"] = True
@@ -316,11 +324,17 @@ def login():
 
             session["user_id"] = user[0]
             session["username"] = user[1]
+
             return redirect(url_for("home"))
 
         return "Invalid email or password."
 
-    return render_template("login.html")
+    response = app.make_response(render_template("login.html"))
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    return response
 
 
 # ---------------- ADMIN LOGIN ----------------
@@ -345,6 +359,7 @@ def admin_login():
         if admin and check_password_hash(admin[3], password):
 
             session.clear()
+            session.permanent = True
             session["is_admin"] = True
             session["username"] = admin[1]
 
