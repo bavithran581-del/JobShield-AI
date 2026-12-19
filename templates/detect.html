@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Detection | JobShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .detect-container {
+            max-width: 850px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #101d35;
+            border: 1px solid #243c5c;
+            border-radius: 20px;
+        }
+        .detect-container h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .detect-container p {
+            text-align: center;
+            color: #aabbd0;
+            margin-bottom: 30px;
+        }
+        .job-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            color: #dcecff;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            padding: 14px;
+            background: #0a1427;
+            border: 1px solid #294365;
+            border-radius: 9px;
+            color: white;
+            font: inherit;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #12d9e8;
+        }
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .analyze-btn {
+            grid-column: 1 / -1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #06b6d4, #2563eb);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .analyze-btn:hover {
+            opacity: .9;
+        }
+        @media(max-width: 600px) {
+            .job-form { grid-template-columns: 1fr; }
+            .form-group.full, .analyze-btn { grid-column: auto; }
+            .detect-container { margin: 25px 12px; padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="detect-container">
+        <h1>🛡️ AI Job Detection</h1>
+        <p>Enter job details to check whether the job is Fake or Genuine.</p>
+
+        <form class="job-form" action="/predict" method="POST">
+
+            <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" name="title" placeholder="Example: Software Developer" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" name="company" placeholder="Enter company name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Job Location</label>
+                <input type="text" name="location" placeholder="Example: Chennai">
+            </div>
+
+            <div class="form-group">
+                <label>Salary</label>
+                <input type="text" name="salary" placeholder="Example: 25000 per month">
+            </div>
+
+            <div class="form-group full">
+                <label>Company Website</label>
+                <input type="text" name="website" placeholder="https://company.com">
+            </div>
+
+            <div class="form-group full">
+                <label>Job Description</label>
+                <textarea name="description" placeholder="Paste the complete job description here..." required></textarea>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                🔍 Analyze Job with AI
+            </button>
+
+        </form>
+    </div>
+
+</body>
+</html>
