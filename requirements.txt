@@ -1,1 +1,9 @@
 
+Flask
+Werkzeug
+scikit-learn
+numpy
+pandas
+joblib
+gunicorn
+reportlab
